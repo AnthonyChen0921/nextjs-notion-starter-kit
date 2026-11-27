@@ -3,8 +3,22 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true'
 })
 
+
 module.exports = withBundleAnalyzer({
   staticPageGenerationTimeout: 300,
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: '/',
+          has: [{ type: 'host', value: '(?:www\\.)?chenerdong\\.com' }],
+          destination: '/academic/index.html'
+        }
+      ],
+      afterFiles: [],
+      fallback: []
+    }
+  },
   images: {
     domains: [
       'www.notion.so',
@@ -20,3 +34,4 @@ module.exports = withBundleAnalyzer({
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;"
   }
 })
+
